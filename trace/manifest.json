@@ -1,0 +1,37 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91490",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "Codex desktop",
+  "started": "2026-12-30T11:14:19Z",
+  "ended": "2026-12-30T11:44:17Z",
+  "events": 298,
+  "events_with_time": 298,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Public messages and research tool events from the original Codex logs through the corrected manuscript. No private model reasoning, hidden instructions, raw runtime metadata, or unrelated personal content.",
+    "Encrypted inter-agent payloads omitted. The referee\u2019s two reports are present as messages. Routine environment and account setup, some initial navigation and duplicate events, and later publication, monitoring and administrative turns omitted. Tool call identifiers and source filenames replaced by local aliases.",
+    "Binary previews replaced by placeholders. Some long catalog, third-party source and duplicate file readbacks shortened. Upstream truncations retained. Original draft-writing commands and subsequent edits retained.",
+    "Source hashes refer to the original local files at export time. The main log was still being appended to. Times are UTC at second precision."
+  ],
+  "removed": {
+    "home directory": 6,
+    "encrypted payload": 3
+  },
+  "sources": [
+    {
+      "file": "main.jsonl",
+      "sha256": "556d48db73b60e3775b517934e90a5a2c6c7b20915a0922962ea2c28c33becbd",
+      "records": 1379
+    },
+    {
+      "file": "referee.jsonl",
+      "sha256": "6f736e770fa2353eca9fe76379889e3b33102a6408fb9a354ea0b99d32f5daea",
+      "records": 52
+    }
+  ]
+}
