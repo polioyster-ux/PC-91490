@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{The sharp sparsity threshold for one-dimensional diffraction with a weak reference}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Revised draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reference scatterer of strength $1/2$ at zero is used to measure a positive unit-mass sample in $[1,2+\eta]$. We prove that the smallest number of sample points per configuration permitting a nonreflection ambiguity is asymptotic to $3/\eta$. This answers Physics Commons PC-91490. The upper bound is due to Zhang and Cui. For the lower bound we examine cuts meeting exactly two translates of the difference of the samples. Varying separations lead to two rational functions with incompatible poles. Repeated separations give a two-dimensional space of translates. A rank count and the reversal identity then force a quadratic denominator on a coarser lattice.
+\end{abstract}
+
+\section{Statement and reduction}
+Write $a=1/2$. For a probability measure $\mu$ with finite support in $[1,2+\eta]$ the observation is
+\[
+ I_\mu(q)=\left|a+\int e^{-iqx}\,d\mu(x)\right|^2,\qquad q\in\mathbb R.
+\]
+Let $N(\eta)$ be the minimum of the larger of the two support sizes over distinct samples with equal observations whose full measures $a\delta_0+\mu$ are not reflections of each other. The reference is excluded from both counts.
+
+\medskip\noindent\textbf{Theorem.} $\displaystyle\lim_{\eta\downarrow0}\eta N(\eta)=3$.
+
+\medskip
+Zhang and Cui \cite{ZC} posed this question \cite{PC,Issue}, proved a lower bound $2/\eta-1$ and obtained the sharp constant on the grid of step $\eta/3$ when $3/\eta$ is integral. We use their reversal and cut identities. We include their upper construction at the end.
+
+To prove the lower bound, suppose to the contrary that along a sequence $\eta\to0$ there are ambiguities with larger count $n$ and $\eta n\le 3-2\epsilon$ for some fixed $0<\epsilon<1/4$. Following \cite[Section 8]{ZC}, we may take all positions rational at the cost of replacing $2\epsilon$ by $\epsilon$. Indeed, impose all equalities of pairwise differences in the union of the two full supports, keeping zero fixed. This rational linear space has dense rational points. Preserve all strict orderings of differences by sufficiently close approximation. The weights stay fixed, so equality of autocorrelations persists, as do distinctness and the failure of reflection about the midpoint of the extreme positions. The latter uses only comparisons of differences and weights. Rescale by the new least positive position to restore the lower bound one. The new upper bound can be taken to be $2+\eta'$ with $\eta'\le\eta+o(\eta)$. We relabel it $2+\eta$.
+
+Use integer positions in units $1/r$ with $r$ a common denominator. Denote the full generating polynomials by $F,G$, put $P=(F+G)/2$, $E=F-G$ and use a superscript $-$ for substitution $z\mapsto1/z$. Uniqueness of Fourier coefficients gives
+\[
+ FF^-=GG^-,\qquad P^-E+PE^-=0.
+\]
+The right endpoint $b$ is common by the largest lag. Above $b-r$ only reference pairs contribute at positive lags, so the extreme exponents $c,d$ of $E$ satisfy $r\le c<d\le b-r$, using $E(1)=0$. Comparing highest powers gives $b=c+d$. Write
+\[
+ w=d-c\le\eta r,\quad D=z^{-c}E,\quad
+ D^*=z^wD^-,\quad P^*=z^bP^-,\quad
+ H=P^*/P=-D^*/D .
+\]
+Thus $H$ is regular and positive on the positive real axis, $HH^-=1$, and $H$ is nonconstant since otherwise $P=P^*$ and $F=z^bG^-$. In particular
+\begin{equation}\label{budget}
+ r/w\longrightarrow\infty,\qquad n\le(3-\epsilon)r/w .
+\end{equation}
+
+\section{Cuts and two expansions}
+For a rational function $J$ let $[J]_0,[J]_\infty$ be its formal Laurent expansions at zero and infinity, and write $W(J)=[J]_0-[J]_\infty$ coefficientwise. This doubly infinite sequence can be multiplied by Laurent polynomials. Its kernel as a function of $J$ consists precisely of Laurent polynomials, since equal expansions have finite support. In particular a polynomial kills $W(J)$ exactly when it cancels all finite nonzero poles of $J$, with multiplicity.
+
+In $[0,r)$ the expansion $[H]_0$ agrees with $P^*/a$ as $P=a+O(z^r)$. Its positive coefficients there are denoted $p_x$ at positions $x$, including zero. These positions correspond to common sample points since $b-x>d$. There are at most $n$. On $(0,r)$ they also give $W(H)$ since $H$ is bounded at infinity. At zero the two conventions differ as follows.
+\[
+ p_0=H(0),\qquad W(H)_0=H(0)-H(\infty).
+\]
+The cut argument uses $p_0$, whereas the bilateral sequence in Section 4 uses $W(H)_0$. Put
+\[
+ U_x=\sum_{y<x}p_yz^y,\qquad B_x=(H-U_x)/(p_xz^x)
+\]
+where the sum uses just the listed positions. The functions $B_x$ are distinct. If $x<x'$ choose $z>0$ making $p_xz^x=p_{x'}z^{x'}$. Equality would give $U_x(z)=U_{x'}(z)$, which is impossible.
+
+For a real cut $w<s<r$ away from endpoints let $m(s)$ count the intervals $(x,x+w)$ meeting it. Write $D_u$ for the truncation through exponent $u$. Cutting $[H]_0D=-D^*$ at $s$ gives the following facts.
+\begin{itemize}
+\item $m(s)\ge1$. Otherwise $H$ is a polynomial and $HH^-=1$ makes it a monomial, hence constant because $H(0)\ne0$.
+\item Cuts of multiplicity one have total length at most $w$. Indeed $B_xD=D_{s-x}$, so the possible offsets for different $x$ are disjoint.
+\item For multiplicity two, with positions $x,x+g$, put $u=s-x$, $t=p_{x+g}/p_x$ and $b_x=t z^g$. Then
+\begin{equation}\label{cut}
+ B_xD=D_u+b_xD_{u-g}.
+\end{equation}
+\end{itemize}
+The first two observations are the cut argument of \cite[Section 2]{ZC}. We will exploit the third.
+
+\paragraph{Choice of intervals.}
+Fix an integer $L$ with $\epsilon L>1000$. Partition $[w,r)$ into half-open full blocks of length $Lw$ from the left and a remainder. A positive fraction of the full blocks have at most $(3-\epsilon/2)L$ positions, by \eqref{budget}. Call these blocks light. Discard the first and last full blocks. In each remaining light block, trim $4w$ at either end. The integral of $m$ on the trimmed part is at most $(3-\epsilon/2)Lw$. Let $l_1,l_2$ be the lengths of single and double cuts in the trimmed part. Then
+\[
+ 3(L-8)w-2l_1-l_2\le\int_{\rm trimmed}m(s)\,ds
+ \le (3-\epsilon/2)Lw .
+\]
+Since $l_1\le w$, we have $l_2\ge(\epsilon L/2-26)w$. Split at every interval endpoint, including simultaneous arrivals and departures that leave the multiplicity unchanged. There are at most $6L$ endpoints, and the active set is constant on each of the resulting at most $6L+1$ open intervals. Thus in each such block choose a fixed pair covering an interval of double cuts of length at least $\delta w$, where $\delta=\epsilon/100$. The number of chosen pairs is bounded below by a positive constant times $r/w$. Constants below may depend on $\epsilon,L$.
+
+Pass to a subsequence on which the number of distinct chosen gaps $g$ either tends to infinity or stays bounded. These alternatives concern exact equality of integer gaps within each example.
+
+\section{Many different gaps}
+Assume the first alternative. Select arbitrarily many pairs indexed by $i$ with different $g_i$ in the same example. By dividing bounded ranges into finitely many bins we can require the following simultaneously, still retaining arbitrarily many pairs as the examples grow.
+\begin{itemize}
+\item The intervals of allowed $u$ in \eqref{cut} contain a common interval of length $\delta w/2$, and the $g_i$ differ by less than $\delta w/20$.
+\item In coordinates relative to each $x_i$, the light blocks all contain the same interval $J$ of length $(L-2)w$ containing $[0,w]$ in its interior. Indeed the relative left endpoints can be binned to accuracy $w/2$, and $x_i$ is at least $3w$ from the boundary, so the intersection has length at least $(L-1/2)w$ and contains $[-3w,3w]$. Choose $J$ closed inside this intersection with $[-2w,2w]\subset J$.
+\end{itemize}
+Write $B_i=B_{x_i}$ and $b_i=t_i z^{g_i}$.
+
+\paragraph{Commuting affine maps.}
+There are rational functions $A,C$ such that
+\begin{equation}\label{line}
+ B_i=A+b_i C\qquad\text{for all selected indices.}
+\end{equation}
+To see this, fix index 1 and subtract its cut identity from the others. With $v=u-g_1$ we get
+\[
+ D_{v+g_1-g_i}=(b_1/b_i)D_v+(B_i-B_1)D/b_i .
+\]
+Apply two such translations in either order starting at the midpoint of the common interval in the $v$ coordinate. The translations are small enough that both computations apply. The linear parts commute, so equality of the constant parts gives
+$(B_i-B_1)/(b_i-b_1)=(B_j-B_1)/(b_j-b_1)$ for $i,j\ne1$, as claimed.
+In particular $A,C$ have denominators, up to monomials, dividing
+$D(z)(t_i z^{g_i}-t_jz^{g_j})$. Each is killed after applying $W$ by a polynomial with nonzero constant term of degree
+\[
+ d'=w+|g_i-g_j|\le(1+\delta/20)w .
+\]
+
+\subsection*{Local separation of the two sequences}
+Let $W_i=W(B_i)$, and use $W_i(e)$ for its coefficient at $e$. In the common interval $J$ we have
+\[
+ W_i(e)=p_{x_i+e}/p_{x_i},
+\]
+with missing positions assigned weight zero. Indeed $x_i+J\subset(0,r)$ and multiplication by a Laurent polynomial commutes with $W$. Write $S_i$ for the support of $W_i$ in $J$ and $R_i=S_i-g_i$. Then
+\[
+ |S_i|=|R_i|\le(3-\epsilon/2)L\le K,\qquad K=3L.
+\]
+We will show that on the interval $J'$ obtained by trimming $4w$ at each end of $J$, the sequences $W(A),W(C)$ are nonnegative and their support sizes sum to at most $(3-\epsilon/2)L$. We also need both sequences to be nonzero.
+
+\paragraph{Selecting common intersections.}
+We use the following elementary fact about indexed families of sets of size at most $K$. If the number of indices tends to infinity for fixed $K$, we can retain a number still tending to infinity so that the intersection of any two members with different indices is the same. More precisely, for the retained family $(E_i)$ there is a set $F_0$ with $E_i\cap E_j=F_0$ whenever $i\ne j$, even if the original family had repetitions.
+
+Here is a proof by induction on $K$, with the case $K=0$ immediate. Among $N$ sets, if some element belongs to at least $\sqrt N$ of them, restrict to those sets, remove the element, apply induction and restore it. Otherwise a greedy choice of disjoint sets retains at least $N/(1+K\sqrt N)$ indices, since choosing a set excludes at most $1+K\sqrt N$ indices including itself.
+
+Apply the fact first to $S_i$ and then to $R_i$. Thus for all distinct retained indices
+\[
+ S_i\cap S_j=F_0,\qquad R_i\cap R_j=V_0.
+\]
+In particular $0\in F_0$ and $0\in V_0$. Remove indices for which $F_0$ meets $g_i+V_0$. At most $K^2$ indices are lost because the $g_i$ are distinct. All subsequent arguments take place in one sufficiently large retained family.
+
+Let $J_1=[\ell,\rho]$ be $J$ trimmed by $w$ at each end, so $\ell\le-w$ and $\rho\ge w$. For each $v\in V_0$, retain indices so that membership of $g_i+v$ in $J_1$ and its sign class (negative or nonnegative) are independent of $i$. There are at most $4^K$ patterns, so the largest class still grows without bound. Take more than $2K+4$ indices in this class. Write $F_1=F_0\cap J_1$ and $V_1=\{v\in V_0:g_i+v\in J_1\}$. Both contain zero.
+
+\paragraph{Coefficient comparisons.}
+For distinct indices, \eqref{line} gives
+\begin{equation}\label{triple}
+ (b_j-b_k)W_i+(b_k-b_i)W_j+(b_i-b_j)W_k=0 .
+\end{equation}
+At exponent $e+g_j$ with $e\in J_1$, every coefficient tested belongs to $J$ because the gaps differ by less than $w$.
+
+Fix $i\ne j$, put $e'=e+g_j-g_i$, and suppose $e,e'\notin F_0$. Then
+\begin{equation}\label{moving}
+ t_j W_i(e)=t_i W_j(e').
+\end{equation}
+Indeed, in \eqref{triple} choose $k$ so that $e+g_j-g_k$ lies in neither $S_i$ nor $S_j$ and neither $e$ nor $e'$ lies in $S_k$. The first requirement excludes at most $2K$ choices since the gaps are distinct. The second excludes at most two because each position outside $F_0$ occurs in at most one list. Comparing coefficients gives \eqref{moving}.
+
+If $e\in S_i\cap J_1$ is outside $F_0$, choose $j\ne i$ with $e'\notin F_0$, excluding at most $K$ choices. Equation \eqref{moving} implies $e'\in S_j$, so $e-g_i=e'-g_j\in R_i\cap R_j=V_0$. This proves the disjoint decomposition
+\[
+ S_i\cap J_1=F_1\ \dot\cup\ (g_i+V_1).
+\]
+For $v\in V_1$, applying \eqref{moving} to $e=g_i+v$ for any $i\ne j$ shows that $W_i(g_i+v)/t_i$ is independent of $i$.
+
+For $f\in F_1$, fix $i\ne k$ and compare at $f+g_j$ with $j$ variable. Avoid the at most $2K$ choices with $f+g_j-g_k\in S_i$ or $f+g_j-g_i\in S_k$. Also avoid $j$ with $f-g_i$ or $f-g_k$ in $R_j$. These two offsets are outside $V_0$ by disjointness, so this costs at most two more choices. The two remaining terms give $t_j(W_i(f)-W_k(f))=0$. Thus the fixed coefficients also agree.
+
+\paragraph{Recovering each Laurent expansion.}
+Let $U,V$ be the finite Laurent polynomials on $F_1,V_1$ with the respective positive coefficients just obtained. The constant coefficients of both polynomials equal one since $W_i(0)=1$ and $W_i(g_i)=t_i$. On $J_1$ we have $W_i=U+b_iV$.
+
+One cannot cancel $b_i-b_j$ on arbitrary bilateral sequences. For instance, $1-z$ annihilates the constant sequence. We work separately with the two one-sided expansions. The series $[B_i]_0$ has no negative powers by the definition of $U_{x_i}$. The series $[B_i]_\infty$ has only negative powers since $x_i>0$, $\deg U_{x_i}<x_i$ and $H$ is bounded at infinity. Write
+\[
+ U=U_{\rm p}+U_{\rm n},\qquad V=V_{\rm p}+V_{\rm n},
+\]
+where the subscripts denote nonnegative and negative positions. For a term of $V$ at $v$ use the sign of the translated position $g_i+v$. This classification is independent of $i$ by selection.
+
+For expansions at zero set $A_0=[A]_0-U_{\rm p}$ and $C_0=[C]_0-V_{\rm p}$. At infinity set $A_\infty=[A]_\infty+U_{\rm n}$ and $C_\infty=[C]_\infty+V_{\rm n}$. The support restrictions just proved extend the identities on $J_1$ to the following half-lines.
+\[
+ (A_0+b_iC_0)_e=0\quad(e\le \rho),\qquad
+ (A_\infty+b_iC_\infty)_e=0\quad(e\ge \ell).
+\]
+Choose $g_i<g_j$ and subtract the equations for these two indices. If $C_0$ is nonzero, its least exponent increases by exactly $g_i$ under multiplication by $b_i-b_j$. At infinity the largest exponent of a nonzero $C_\infty$ increases by $g_j$. Hence
+\[
+ (C_0)_e=0\ (e\le \rho-g_i),\qquad
+ (C_\infty)_e=0\ (e\ge \ell-g_j).
+\]
+Substituting with index $i$ at zero and $j$ at infinity gives $(A_0)_e=0$ for $e\le \rho$ and $(A_\infty)_e=0$ for $e\ge \ell$. Thus
+\[
+ W(A)=U\text{ on }J_1,\qquad
+ W(C)=V\text{ on }[\ell-g_j,\rho-g_i].
+\]
+Both intervals contain $J'$ and zero. This proves nonvanishing and the asserted count, since $|F_1|+|V_1|\le |S_i|$.
+
+
+\subsection*{A pole forced by a sparse interval}
+Let $X=A$ or $C$. Every open interval of length $d'$ with nonintegral endpoints meets the support of $W(X)$, since $d'$ consecutive zeros propagate both ways by the recurrence. Use cuts $s$ for which $(s-d',s)$ lies in $J'$. Their length is $(L-10)w-d'$. Thus each support has at least $((L-10)w-d')/d'$ points there. For each of the two sequences the length of cuts meeting just one position is at least
+\[
+ 3((L-10)w-d')-(3-\epsilon/2)Ld'>d' .
+\]
+To see this, set $l=(L-10)w-d'$ and let $k_X$ count positions in $J'$. Then $k_X\le(3-\epsilon/2)L-l/d'$ by the bound on the other sequence. If $s_X$ denotes the length with just one position, $2l-s_X\le k_Xd'$. This gives the displayed estimate, whose strict inequality follows from $d'/w\le1+\epsilon/2000$ and $\epsilon L>1000$.
+
+Translate the single cuts for each sole position $y$ by $-y$ into $(0,d')$. Their summed length exceeds $d'$, so two of these sets for $y<y'$ overlap in positive length. Choose a common nonintegral offset $\tau$. Let $T_y$ be the rational function whose expansion at zero is the tail of $W(X)$ from $y$ onwards, shifted down by $y$ and divided by its coefficient $q_y>0$. This is rational since the tail differs from $[X]_0$ by a Laurent polynomial before normalization. For the common annihilator $Q'$ of degree $d'$ we have
+\[
+ Q'T_y=\sum_{0\le j\le \tau} [z^j]Q'\,z^j .
+\]
+For $0\le j\le\tau$ only the initial term of the tail contributes. For $j>\tau$, a discarded nonzero position $k<y$ must satisfy $k\le y+\tau-d'$, hence $k+d'<y+j$. The coefficient therefore agrees with the full zero convolution after normalization. Thus $T_y=T_{y'}$ and
+\[
+ (1-(q_{y'}/q_y)z^{y'-y})T_y
+   =\sum_{y\le j<y'}(q_j/q_y)z^{j-y},\qquad q_j=W(X)_j .
+\]
+The right side has nonnegative coefficients and constant one. Returning from $T_y$ to $X$ multiplies by $q_yz^y$ and adds a Laurent polynomial. Hence $X$ has exactly one positive pole and diverges to positive infinity from its left. This holds for both $A$ and $C$, so their positive-monomial combination in \eqref{line} has a positive pole. This contradicts regularity of $B_i$ and excludes the first alternative.
+
+\section{Boundedly many gaps}
+There are now at most $M$ chosen gap values, with $M$ independent of the example. One value $g$ occurs at least $\kappa r/w$ times for a fixed $\kappa>0$. Bin the admissible offsets as before so these occurrences share one offset $u$, decreasing $\kappa$ if necessary. By \eqref{cut}
+\[
+ B_x=D_u/D+t_x z^gD_{u-g}/D.
+\]
+The $t_x$ are distinct since the $B_x$ are. The sequences $W(B_x)$ span a space $\mathcal V$ of dimension two, any two forming a basis. Indeed their entries at $0,g$ are $1,t_x$.
+
+\subsection*{A repeated translation}
+Write $Z_x=W(B_x)$. We give the counting argument explicitly, since the distances are integers but need not be bounded as $w$ grows. Order the retained starts $x_1<\cdots<x_N$, with $N\ge\kappa r/w$. Let $R>4/\kappa$ be fixed. Fewer than $r/(Rw)\le N/4$ consecutive distances exceed $Rw$. Moreover each start is at least $3w$ from the left end and $4w$ from the right end of its block. Distinct starts are therefore separated by at least $7w$. At most $1+R/7$ starts have $x+Rw\ge r$.
+
+For the other starts put $c_x=\#\{y:p_y>0,\ x\le y\le x+Rw\}$. Each position belongs to at most $1+R/7$ such windows. Thus
+\[
+ \sum_x c_x\le (1+R/7)n\le 3(1+R/7)N/\kappa .
+\]
+At most $N/4$ starts have $c_x>12(1+R/7)/\kappa$. For large $N$ we retain at least $N/3$ consecutive pairs $(x,x')$ with $x'-x\le Rw$, $x+Rw<r$ and $c_x$ within the bound. Here consecutive always refers to the original ordered list.
+
+On $[0,Rw]$ each retained $Z_x$ has precisely $c_x$ nonzero entries, including the entry $p_{x'}/p_x$ at $x'-x$. Choose any two retained starting sequences. They form a basis, so the support of every retained sequence in this window lies in the union of the two basis supports. The number of possible distances is therefore at most $24(1+R/7)/\kappa$, independently of $w$. Two pairs have the same distance $h_0$. As $Z_x=z^{-x}W(H)/p_x$,
+\[
+ z^{-h_0} Z_x=(p_{x'}/p_x) Z_{x'} .
+\]
+The two starts are distinct, as are the two ends. Thus $z^{-h_0}$ takes a basis of $\mathcal V$ to a basis of $\mathcal V$, even if the pairs share an endpoint.
+
+Choose $h$ least positive with $z^h\mathcal V=\mathcal V$, so $h\le h_0\le Rw$. For one retained start $x$ put $\mathcal U=z^x\mathcal V$. This space contains $W(H)$ and has exactly the same preserving shifts since shifts commute. Let $T$ be the characteristic polynomial of $z^h$ on the real space $\mathcal U$. It is a monic quadratic with nonzero constant term. Cayley--Hamilton gives $T(z^h)W(H)=0$. Write $Q$ for the reduced denominator of $H$, normalized by $Q(0)=1$. Thus
+\[
+ Q\mid T(z^h),\qquad \deg Q\le w .
+\]
+Furthermore $H=Q^*/Q$ where $Q^*=z^{\deg Q}Q^-$. Indeed the reduced numerator and denominator have the same degree because $H$ has a finite nonzero limit at infinity. The identity $HH^-=1$ and coprimality make the numerator proportional to $Q^*$, and $H(1)=1$ determines the factor.
+
+
+\paragraph{The two roots are nonreal.}
+If the roots of $T$ are real, each negative root gives a factor $z^h+\alpha$ with $\alpha>0$. For a positive root $\beta^h$, $\beta>0$, replace $z^h-\beta^h$ by its quotient by $z-\beta$ since $H$ has no positive pole. Doing so with multiplicities gives a nonzero annihilator with nonnegative coefficients of degree at most $2h$. This is impossible in the long nonnegative interval $(0,r)$ of $W(H)$, which has positive entries more than $2h$ from both ends by the cut covering. Hence the roots are a conjugate nonreal pair, and all poles are simple of a common modulus different from one. Unit modulus would violate coprimality of $Q,Q^*$.
+
+\subsection*{Counting residue classes}
+Choose a root $\lambda$ of $T$ and $\xi^h=\lambda$. Partial fractions give
+\[
+ W(H)_j=2\operatorname{Re}(\xi^{-j}v_{j\bmod h}),\qquad
+ v_l=\sum_{k\in S}a_k e^{-2\pi i kl/h},
+\]
+where $S$ indexes the poles $\xi e^{2\pi i k/h}$ over $\lambda$, all $a_k\ne0$, and $2|S|=\deg Q$. Indeed the difference of the expansions of $(1-z/\alpha)^{-1}$ has coefficients $\alpha^{-j}$ for all integral $j$. Denote by $m$ the support size of $v$ on the cyclic group of order $h$. In each active residue class at most the two end entries in $(0,r)$ can vanish. To see this, put $u_j=W(H)_j$. Multiplication by $z^h$ shifts the coefficient at index $j-h$ to index $j$. Taking the coefficient at $j+h$ in
+\[
+  (z^{2h}-2\operatorname{Re}(\lambda)z^h+|\lambda|^2)W(H)=0
+\]
+therefore gives
+\[
+ u_{j-h}-2\operatorname{Re}(\lambda)u_j+|\lambda|^2u_{j+h}=0 .
+\]
+At an interior zero, $u_{j-h}+|\lambda|^2u_{j+h}=0$. Both neighbours are nonnegative and $|\lambda|^2>0$, so both vanish. Two consecutive zeros in the class force $\xi^{-j}v_{j\bmod h}$ and its quotient by $\lambda$ to be purely imaginary, so both vanish as $\lambda$ is nonreal. Each class contains at least $r/h-1$ indices in $(0,r)$. Consequently
+\begin{equation}\label{density}
+ m(r/h-3)\le n,\qquad
+ 2m|S|/h\le mw/h<3
+\end{equation}
+since $mw/h\le (3-\epsilon)/(1-3h/r)<3$ eventually by \eqref{budget} and $h=O(w)$.
+
+We next show that $v$ is not proportional to any nontrivial cyclic shift of itself. Put $u'_j=\xi^{-j}v_{j\bmod h}$. The shift $z^h$ acts on $u'$ by $\lambda$. Its real and imaginary parts are independent since $\lambda$ is nonreal and $u'\ne0$. Hence $W(H)=2\operatorname{Re}u'$ and $z^hW(H)$ span the real plane of these parts, which is exactly $\mathcal U$ by dimension. If $v_{l-d}=\gamma v_l$ cyclically for $0<d<h$, then $z^du'=\xi^d\gamma u'$ with nonzero multiplier. This would give $z^d\mathcal U=\mathcal U$, contrary to minimality.
+
+The matrix of cyclic translates of $v$ has rank $|S|$ by the finite Fourier basis. Choose $|S|$ basis rows. No column vanishes, and at most one column per row can be supported only on that row. Two such columns would be proportional even after reinstating the remaining rows, giving a prohibited proportional shift. Thus among the $h$ columns of the restricted matrix at most $|S|$ have just one entry and all others have at least two. Counting nonzero entries yields
+\[
+ m|S|\ge 2h-|S| .
+\]
+Combining this with \eqref{density} gives $4m/(m+1)\le 2m|S|/h<3$, whence $m<3$.
+
+\paragraph{Excluding two residues.} Let $q$ be the leading coefficient of $Q$. Its modulus is the common pole modulus raised to $-\deg Q$, so $|q|\ne1$. Thus $W(H)_0=H(0)-H(\infty)=q-1/q\ne0$, and residue zero is active. If $m=2$, let the other residue be $l$. The polynomial $Y=T(z^h)H$ is supported only in residues $0,l$, by its expansion at zero. Both occur, since otherwise the expansion of $H$ would omit one active residue at positive indices. But
+\[
+ YY^-=T(z^h)T(z^{-h}).
+\]
+If $l\ne-l\bmod h$, the product of the $l$ part with the reversed zero part gives a nonzero contribution in residue $l$ with nothing to cancel it. Hence $l=h/2$. Now $|S|<h$ by \eqref{density}, so a Fourier coefficient of $v$ vanishes. This gives $v_0=\pm v_l$, again a prohibited proportional shift. Thus $m=1$. A vector supported at a single site has all Fourier coefficients nonzero, giving $|S|=h$. Since $Q\mid T(z^h)$ and both degrees equal $2h$, $Q$ is quadratic in $z^h$, with
+\begin{equation}\label{coarse}
+ 2h\le w<3h .
+\end{equation}
+
+\section{Excluding the coarse quadratic}
+Set $Z=z^h$, $R=r/h\to\infty$ and write $Q=1-BZ+CZ^2$, $C>0$, $C\ne1$. Using the recurrence of \cite[Section 6]{ZC} in the variable $Z$, the first two coefficients after the constant in $H$ are $h_1=B(C-1)$ and $h_2=Bh_1+1-C^2$, followed by $h_j=Bh_{j-1}-Ch_{j-2}$. All are nonnegative for $1\le j<R$. If $B\le0$, the recurrence at $3,4$ forces $h_1=h_2=0$, impossible. Thus $B>0$, $C>1$, and $B=2\sqrt C\cos\theta$ with $0<\theta<\pi/2$ by the nonreal roots. Direct substitution gives
+\[
+ h_j=(C-1)C^{(j-2)/2}
+ \big((C-1)\cot\theta\sin(j\theta)+(C+1)\cos(j\theta)\big).
+\]
+We claim that $(1+\eta)R\theta<\pi$ eventually. Indeed, put $k=\lceil R\rceil-1$. The bracket has its first zero as a function of $j\theta$ at
+$\pi/2+\arctan((C-1)\cot\theta/(C+1))<\pi$.
+The step $\theta$ cannot skip the subsequent negative interval of length $\pi$, so $k\theta$ is at most that first zero. For $2\le j\le k/4$ this gives $h_j\ge C-1$. Since $\sum_{j=1}^k h_j\le P(1)/a=3$, we get $C-1=O(1/k)$. If $k\theta\ge1$, the arctangent argument is now bounded uniformly since $\cot\theta\le k$. This leaves a fixed positive gap from $\pi$, proving the claim also when $k\theta<1$.
+
+Since $Q$ divides $P$ it divides each residue part modulo $h$ separately, by grouping the quotient in residues. Each part must therefore vanish as a polynomial in $Z$ at $C^{-1/2}e^{i\theta}$ after removing its initial monomial. Any nonempty positive part of span at most $(1+\eta)r$ is impossible, since its terms lie in an open half-plane after rotation.
+
+Above $b-r$ all positions of $P$ are congruent to $b$ modulo $h$ by the expansion of $H$. If $b$ were not a multiple of $h$, the zero residue containing the reference would have span at most $b-r\le(1+\eta)r$, a contradiction. Thus $b$ is a multiple of $h$ and the same argument eliminates every nonzero residue. Positivity implies $E$ too is supported on multiples of $h$. Since $H=-D^*/D$ in unreduced form, $Q\mid D$. By \eqref{coarse} the width of $E$ is a multiple of $h$ between $2h$ and $3h$ exclusive of the upper endpoint, hence equals $2h$. Equality of degrees forces $D$ to be a constant multiple of $Q$. This contradicts $D(1)=0$ as $Q(1)>0$. The lower bound follows.
+
+\section{Matching construction}
+For completeness we reproduce the $s=1$ construction of Zhang and Cui \cite[Sections 4--5]{ZC}. Here $r=\lceil3/\eta\rceil$ is sufficiently large, and $z$ represents a step $1/r$. Choose $\pi/(2r)<\theta<\pi/(r+1)$ and set
+\[
+ C=\frac{\sin((r-1)\theta)}{\sin((r+1)\theta)},\quad
+ B=2\sqrt C\cos\theta,\quad Q=1-Bz+Cz^2,\quad
+ t_j=C^{j/2}\frac{\sin((j+1)\theta)}{\sin\theta}.
+\]
+Then $C>1$, $t_{-1}=0$, $t_0=1$, and $t_j=Bt_{j-1}-Ct_{j-2}$ for $j\ge1$. With $T=t_{r-1}$ we have
+$t_r=t_{r-2}=uT$, where
+$u=\sqrt{1-\sin^2\theta/\sin^2(r\theta)}\in(0,1)$ and $B=(1+C)u$.
+Let $S$ have symmetric coefficient list
+\[
+ t_0,\ldots,t_{r-1},T,T,t_{r-1},\ldots,t_0 .
+\]
+Then $QS$ starts with one followed by $r-1$ zeros. The four coefficients starting at $r$ are $T(1-u)$ times $1,1+C,1+C,C$. Reading the last $r$ coefficients backwards gives $C$ followed by
+\[
+ (C-1)(1+C)t_{j-1}(u-t_{j-2}/t_{j-1}),\qquad 1\le j<r .
+\]
+These identities follow by the recurrence. The ratios $t_{j-2}/t_{j-1}=C^{-1/2}(\cos\theta-\sin\theta\cot(j\theta))$ increase up to $u$ at $j=r$, proving positivity.
+
+Multiplying $\sum_{j=0}^{r-1}t_jz^j$ by $Q$ gives $1-t_rz^r+Ct_{r-1}z^{r+1}$. Evaluating at one and accounting for both wings and the two middle terms gives
+\[
+ Q(1)S(1)=2+2T(C-u)+2T(1+C)(1-u).
+\]
+At the lower endpoint the limit is $2+6\tan(\pi/(4r))<3$ and at the upper endpoint it is infinite. Choose $\theta$ by continuity to make the value three. The two polynomials
+\[
+ aQ\big(S\pm \xi z^r(1-z)\big)
+\]
+for sufficiently small $\xi>0$ have the required masses and positive sample coefficients. The factors in parentheses are reversals, giving equal intensities. The endpoints have unequal weights $a,aC$, excluding reflection. Each sample has $r+4$ points from $r$ to $2r+3$ in grid units. This proves $\limsup \eta N(\eta)\le3$ and completes the proof.\hfill$\square$
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check.py} implements the rational variant of \cite[Section 7]{ZC}. After rounding $B,C$ it adjusts the two equal middle coefficients to $3/(2Q(1))-\sum_{j=0}^{r-1}t_j$ before perturbation. For six examples it checks positivity, normalization, support, nonreflection and every autocorrelation coefficient in rational arithmetic. These examples illustrate only the upper bound. The supplementary script \texttt{review\_checks.py} tests selected algebraic steps on finite families, including the direction of the shift in Section 4. The proof of the lower bound is entirely analytical.
+
+\paragraph{Acknowledgment.}
+The problem and the upper bound are due to Xinglang Zhang and Zhiqing Cui. OpenAI Codex assisted in the mathematical development and preparation of this draft.
+
+\begin{thebibliography}{9}
+\bibitem{ZC} X. Zhang and Z. Cui. \emph{Point scatterers with a known reference}. Research note, 29 December 2026, revision 641ad8a.
+\href{https://github.com/DelicateNorman/weak-reference-ambiguity/blob/641ad8a351d78a51d045af1e6633b7532b9ec574/proof.pdf}{PDF}.
+\bibitem{PC} OpenRSI Foundation. Physics Commons, problem PC-91490. Founding Collection, optics and photonics.
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91490}{Problem page}.
+\bibitem{Issue} X. Zhang and Z. Cui. How many point scatterers can hide an ambiguity near the reference separation threshold?
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14415}{Physics Commons proposal 14415}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+r=5, samples=9, signed lags=27, exact checks passed
+r=8, samples=12, signed lags=39, exact checks passed
+r=13, samples=17, signed lags=59, exact checks passed
+r=21, samples=25, signed lags=91, exact checks passed
+r=34, samples=38, signed lags=143, exact checks passed
+r=55, samples=59, signed lags=227, exact checks passed

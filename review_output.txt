@@ -1,0 +1,4 @@
+Exact shift recurrence checks: 180 reversed control rejected
+One-sided boundary tests: 1632
+Single cuts for periodic sequences: 280
+Cyclic rank: checked 9590 excluded by symmetry 242 equality cases 90
